@@ -32,7 +32,7 @@ const storyPhotos = [
   { src: lifeFriends, alt: 'Two friends outdoors in Bengaluru', caption: 'Days worth remembering' },
   { src: lifeEvening, alt: 'Three friends together in the evening', caption: 'Good company, always' },
   { src: lifeSelfie, alt: 'A group selfie with friends', caption: 'Little moments, big memories', landscape: true },
-  { src: lifeEvent, alt: 'Two people smiling together at an event', caption: 'The journey so far' },
+  { src: lifeEvent, alt: 'Two people smiling together at an event', caption: 'A moment to remember' },
 ]
 const stackPositions = [
   { x: 0, y: 0, rotation: -3 },
