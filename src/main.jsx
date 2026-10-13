@@ -81,7 +81,7 @@ function ProjectShader({ variant }) {
 function ProjectCard({ project }) {
   const shader = { clerk: 'peach', stimulate: 'peach', 'artem-astakhov': 'noise', 'reward-point': 'red', dibsy: 'noise', caldera: 'red', 'startup-premier-league': 'peach' }[project.slug]
   const previewName = { clerk: 'wooltrace', stimulate: 'vital-path', 'artem-astakhov': 'traffic-lab', 'reward-point': 'codered26', dibsy: 'e-cell-bmsit', caldera: 'institutional-experience', 'startup-premier-league': 'spl' }[project.slug]
-  return <a className={`project-card ${project.shape}${shader ? ' has-shader' : ''}`} href={`/${project.slug}`} aria-label={`View ${project.title} project`}>
+  return <article className={`project-card ${project.shape}${shader ? ' has-shader' : ''}`}>
     {shader && <ProjectShader variant={shader} />}
     <div className="project-browser">
       <div className="browser-toolbar" aria-hidden="true">
@@ -94,9 +94,7 @@ function ProjectCard({ project }) {
         <img className="card-image" src={project.image} alt={`${project.title} website preview`} loading="lazy" />
       </div>
     </div>
-    <div className="card-tags"><span className="name-tag">{project.title}</span>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-    <span className="card-arrow" aria-hidden="true">↗</span>
-  </a>
+  </article>
 }
 
 function Footer() {
@@ -151,7 +149,7 @@ function Home() {
       <h2>What I bring<br className="desktop-break" /> to your next build</h2>
       <div className="service-list">
         <article><img src={webDesignLogo} alt="" /><h3>Full-stack development</h3><p>I build polished, responsive interfaces with React, Next.js, and TypeScript, then connect them to reliable Node.js services to make the whole experience work smoothly.</p></article>
-        <article><img src={developmentLogo} alt="" /><h3>Backend &amp; APIs</h3><p>I build APIs with Express and FastAPI, backed by PostgreSQL, MongoDB, and Supabase. Authentication, role-based access, and reliable transactions keep the details working behind the scenes.</p></article>
+        <article><img className="supabase-logo" src={developmentLogo} alt="" /><h3>Backend &amp; APIs</h3><p>I build APIs with Express and FastAPI, backed by PostgreSQL, MongoDB, and Supabase. Authentication, role-based access, and reliable transactions keep the details working behind the scenes.</p></article>
         <article><img src={aiLogo} alt="" /><h3>Applied AI</h3><p>I use Python and tools such as PyTorch, YOLO, and OpenCV to bring machine learning into useful applications. I enjoy exploring how AI can make software more capable, intuitive, and helpful.</p></article>
         <article><img src={problemSolvingLogo} alt="" /><h3>Problem solving</h3><p>I enjoy untangling complex problems and finding practical solutions. I bring curiosity, persistence, and a thoughtful approach to each challenge, from the first idea through implementation.</p></article>
       </div>

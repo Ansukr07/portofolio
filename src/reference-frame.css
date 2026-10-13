@@ -187,6 +187,7 @@
 }
 .home .services-grid .service-list article:nth-child(odd) { border-right: 1px solid #0000002b; }
 .home .services-grid .service-list img { width: 104px; height: 104px; object-fit: contain; align-self: flex-start; margin-bottom: auto; }
+.home .services-grid .service-list img.supabase-logo { width: 78px; height: 78px; }
 .home .services-grid .service-list h3 { font-family: 'LT Superior Serif', Georgia, serif; font-size: 40px; font-weight: 400; letter-spacing: -.045em; margin: 0 0 14px; }
 .home .services-grid .service-list p { font-size: 17px; line-height: 1.55; color: #151515; max-width: 550px; }
 @media (max-width: 800px) {
@@ -367,6 +368,9 @@
 .project-card:hover .browser-viewport .card-image, .project-card:focus-visible .browser-viewport .card-image { transform: none; filter: none; }
 .project-card .card-tags { z-index: 2; }
 .project-card .card-arrow { z-index: 3; }
+.project-card { cursor: default; }
+.project-card img { transition: none; }
+.project-card:hover img, .project-card:focus-visible img { transform: none; filter: none; }
 @media (max-width: 600px) {
   .project-card .project-browser { width: 91%; border-radius: 9px; }
   .project-card .browser-toolbar { height: 26px; gap: 5px; padding: 0 7px; }
