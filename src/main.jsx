@@ -73,28 +73,30 @@ function ProjectShader({ variant }) {
   const common = { width: '100%', height: '100%', fit: 'cover', minPixelRatio: 1, maxPixelCount: 1000000 }
   return <div className="card-shader" aria-hidden="true">
     {variant === 'red' && <Swirl {...common} colors={['#ffd1d1', '#ff8a8a', '#660000']} colorBack="#330000" bandCount={4} twist={0.1} center={0.2} proportion={0.5} softness={0} noise={0.2} noiseFrequency={0.4} speed={reducedMotion ? 0 : 0.32} />}
+    {variant === 'venturex' && <Swirl {...common} colors={['#d7ddff', '#3c57ff', '#1500a8']} colorBack="#090b31" bandCount={3} twist={0.2} center={0.3} proportion={0.55} softness={0.35} noise={0.12} noiseFrequency={0.35} speed={reducedMotion ? 0 : 0.28} />}
     {variant === 'peach' && <Swirl {...common} colors={['#fefff0', '#ffd8bd', '#ff8b61']} colorBack="#ff8b61" bandCount={2} twist={0.3} center={0.2} proportion={0.5} softness={0} noise={0} noiseFrequency={0} speed={reducedMotion ? 0 : 0.5} offsetX={-0.4} offsetY={1} />}
     {variant === 'noise' && <SimplexNoise {...common} colors={['#4449cf', '#ffd1e0', '#f94346', '#ffd36b', '#ffffff']} stepsPerColor={2} softness={0} speed={reducedMotion ? 0 : 0.5} scale={0.6} />}
   </div>
 }
 
 function ProjectCard({ project }) {
-  const shader = { clerk: 'peach', stimulate: 'peach', 'artem-astakhov': 'noise', 'reward-point': 'red', dibsy: 'noise', caldera: 'red', 'startup-premier-league': 'peach' }[project.slug]
-  const previewName = { clerk: 'wooltrace', stimulate: 'vital-path', 'artem-astakhov': 'traffic-lab', 'reward-point': 'codered26', dibsy: 'e-cell-bmsit', caldera: 'institutional-experience', 'startup-premier-league': 'spl' }[project.slug]
-  return <article className={`project-card ${project.shape}${shader ? ' has-shader' : ''}`}>
+  const shader = { venturex: 'venturex', clerk: 'peach', stimulate: 'peach', 'artem-astakhov': 'noise', 'reward-point': 'red', dibsy: 'noise', caldera: 'red', 'startup-premier-league': 'peach' }[project.slug]
+  const previewName = { clerk: 'wooltrace', stimulate: 'vital-path', 'artem-astakhov': 'traffic-lab', 'reward-point': 'codered26', dibsy: 'e-cell-bmsit', caldera: 'sih-bmist', 'startup-premier-league': 'spl' }[project.slug]
+  const Card = project.url ? 'a' : 'article'
+  return <Card className={`project-card ${project.shape}${shader ? ` has-shader shader-${shader}` : ''}`} href={project.url} target={project.url ? '_blank' : undefined} rel={project.url ? 'noopener noreferrer' : undefined} aria-label={project.url ? `Visit ${project.title} website` : undefined}>
     {shader && <ProjectShader variant={shader} />}
     <div className="project-browser">
       <div className="browser-toolbar" aria-hidden="true">
         <span className="browser-controls"><i /><i /><i /></span>
         <span className="browser-navigation"><span>‹</span><span>›</span></span>
         <span className="browser-sidebar">◫</span>
-        <span className="browser-address">{previewName}<span className="browser-reload">⟳</span></span>
+        <span className="browser-address">{previewName || project.url?.replace(/^https?:\/\//, '')}<span className="browser-reload">⟳</span></span>
       </div>
       <div className="browser-viewport">
         <img className="card-image" src={project.image} alt={`${project.title} website preview`} loading="lazy" />
       </div>
     </div>
-  </article>
+  </Card>
 }
 
 function Footer() {
@@ -143,7 +145,7 @@ function TechStack() {
 function Home() {
   return <div className="site home"><Header /><main className="site-shell">
     <section className="hero panel"><div className="hero-glow" aria-hidden="true" /><div className="hero-content"><h1>Hey! I'm Ansu Kumar, a developer<br className="desktop-break" /> who thinks like a designer,<br className="desktop-break" /> creating thoughtful software</h1><ContactButton /></div><span className="hero-rule" aria-hidden="true" /></section>
-    <section className="work panel" id="work"><p className="intro-note">Crafting <em>experiences,</em> not projects.</p><div className="project-columns"><div>{projects.slice(0,4).map(p => <ProjectCard key={p.slug} project={p} />)}</div><div>{projects.slice(4).map(p => <ProjectCard key={p.slug} project={p} />)}<div className="coming-card">More projects<br /><em>coming soon</em></div></div></div></section>
+    <section className="work panel" id="work"><p className="intro-note">Crafting <em>experiences,</em> not projects.</p><div className="project-columns">{projects.map(p => <ProjectCard key={p.slug} project={p} />)}<div className="coming-card">More projects<br /><em>coming soon</em></div></div></section>
     <TechStack />
     <section className="services services-grid panel">
       <h2>What I bring<br className="desktop-break" /> to your next build</h2>

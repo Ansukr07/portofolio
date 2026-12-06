@@ -74,14 +74,17 @@
   pointer-events: none;
 }
 .story .story-glow {
-  background: radial-gradient(ellipse 78% 72% at 50% -10%, #7C7B87 0%, #7C7B8799 34%, #7C7B8700 78%);
-  opacity: .48;
-  transform-origin: center top;
-  animation: glow-unfold 1.8s cubic-bezier(.22, .61, .26, 1) both;
+  background: radial-gradient(ellipse 65% 85% at 50% -12%, #d8d7e5 0%, #a6a4ba77 42%, transparent 80%);
+  opacity: .58;
+  mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+  mask-position: center top;
+  mask-repeat: no-repeat;
+  mask-size: 300% 300%;
+  animation: glow-unfold 2.8s cubic-bezier(.38, 0, .22, 1) both;
 }
 @keyframes glow-unfold {
-  from { transform: scaleX(.025); }
-  to { transform: scaleX(1); }
+  from { mask-size: 0% 0%; }
+  to { mask-size: 300% 300%; }
 }
 @keyframes glow-radial-reveal {
   from { clip-path: circle(0 at 50% 0); }
@@ -399,4 +402,36 @@
   .story .footer-email { font-size: 16px; }
   .story .socials a, .story .socials img { width: 40px; height: 40px; }
   .story .socials img.social-icon-compact { width: 22px; height: 22px; }
+}
+
+@media (max-width: 600px) {
+  .site-header .header-inner { gap: 12px; }
+  .site-header .wordmark { display: none; }
+  .site-header .switcher, .site-header .back-button,
+  .site-header .chat-button { flex-shrink: 0; }
+  .site-header .chat-button { white-space: nowrap; }
+}
+
+@view-transition { navigation: auto; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+:root:has(.home)::view-transition-new(root),
+:root:has(.story)::view-transition-new(root) {
+  animation: mode-reveal 420ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes mode-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.home)::view-transition-new(root),
+  :root:has(.story)::view-transition-new(root) { animation: none; }
+}
+
+.project-card[href] { cursor: pointer; }
+.project-card.shader-venturex .card-shader { background: #1f2dc3; }
+@media (max-width: 600px) {
+  .project-columns { display: grid; grid-template-columns: 1fr; gap: 14px; }
 }
