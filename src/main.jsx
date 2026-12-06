@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { createRoot } from 'react-dom/client'
 import { SimplexNoise, Swirl } from '@paper-design/shaders-react'
 import { projects } from './projects'
 import webDesignLogo from './src/download (1).avif'
@@ -42,7 +41,6 @@ const stackPositions = [
   { x: -13, y: 17, rotation: 7 },
   { x: 5, y: -20, rotation: 2 },
 ]
-const path = window.location.pathname.replace(/^\/+|\/+$/g, '')
 
 function Header({ story = false, project = false }) {
   return <header className="site-header">
@@ -62,7 +60,9 @@ function ContactButton({ light = false }) {
 }
 
 function ProjectShader({ variant }) {
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [mounted, setMounted] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  useEffect(() => setMounted(true), [])
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => setReducedMotion(preference.matches)
@@ -72,10 +72,10 @@ function ProjectShader({ variant }) {
 
   const common = { width: '100%', height: '100%', fit: 'cover', minPixelRatio: 1, maxPixelCount: 1000000 }
   return <div className="card-shader" aria-hidden="true">
-    {variant === 'red' && <Swirl {...common} colors={['#ffd1d1', '#ff8a8a', '#660000']} colorBack="#330000" bandCount={4} twist={0.1} center={0.2} proportion={0.5} softness={0} noise={0.2} noiseFrequency={0.4} speed={reducedMotion ? 0 : 0.32} />}
-    {variant === 'venturex' && <Swirl {...common} colors={['#d7ddff', '#3c57ff', '#1500a8']} colorBack="#090b31" bandCount={3} twist={0.2} center={0.3} proportion={0.55} softness={0.35} noise={0.12} noiseFrequency={0.35} speed={reducedMotion ? 0 : 0.28} />}
-    {variant === 'peach' && <Swirl {...common} colors={['#fefff0', '#ffd8bd', '#ff8b61']} colorBack="#ff8b61" bandCount={2} twist={0.3} center={0.2} proportion={0.5} softness={0} noise={0} noiseFrequency={0} speed={reducedMotion ? 0 : 0.5} offsetX={-0.4} offsetY={1} />}
-    {variant === 'noise' && <SimplexNoise {...common} colors={['#4449cf', '#ffd1e0', '#f94346', '#ffd36b', '#ffffff']} stepsPerColor={2} softness={0} speed={reducedMotion ? 0 : 0.5} scale={0.6} />}
+    {mounted && variant === 'red' && <Swirl {...common} colors={['#ffd1d1', '#ff8a8a', '#660000']} colorBack="#330000" bandCount={4} twist={0.1} center={0.2} proportion={0.5} softness={0} noise={0.2} noiseFrequency={0.4} speed={reducedMotion ? 0 : 0.32} />}
+    {mounted && variant === 'venturex' && <Swirl {...common} colors={['#d7ddff', '#3c57ff', '#1500a8']} colorBack="#090b31" bandCount={3} twist={0.2} center={0.3} proportion={0.55} softness={0.35} noise={0.12} noiseFrequency={0.35} speed={reducedMotion ? 0 : 0.28} />}
+    {mounted && variant === 'peach' && <Swirl {...common} colors={['#fefff0', '#ffd8bd', '#ff8b61']} colorBack="#ff8b61" bandCount={2} twist={0.3} center={0.2} proportion={0.5} softness={0} noise={0} noiseFrequency={0} speed={reducedMotion ? 0 : 0.5} offsetX={-0.4} offsetY={1} />}
+    {mounted && variant === 'noise' && <SimplexNoise {...common} colors={['#4449cf', '#ffd1e0', '#f94346', '#ffd36b', '#ffffff']} stepsPerColor={2} softness={0} speed={reducedMotion ? 0 : 0.5} scale={0.6} />}
   </div>
 }
 
@@ -227,7 +227,7 @@ function Story() {
         <div className="career-row"><img src={bmsitLogo} alt="BMS Institute of Technology and Management logo" /><div className="career-role"><strong>Placement Coordinator</strong><span>at BMS Institute of Technology and Management</span><p>Coordinated student communications and participation in placement training programs.</p></div><time>Jan 2025 – Present</time></div>
         <div className="career-row"><img src={bmsitLogo} alt="BMS Institute of Technology and Management logo" /><div className="career-role"><strong>Website Development Lead, Smart India Hackathon (SIH)</strong><span>at BMS Institute of Technology and Management</span><p>Led development of the event website, which recorded 40,000+ visits.</p></div></div>
       </div>
-      <div className="story-stand"><h2>Where I stand</h2><p>For 2+ years, I've loved collaborating with different teams and people to turn ideas into websites and products that real people use. I enjoy the space where design and development meet: making interfaces feel clear while building the software that makes them work.</p><p>I want to keep creating useful things with people who care about solving real problems. Whether I'm shaping a frontend, building a full-stack product, or exploring an AI feature, I bring curiosity, care, and a willingness to learn from everyone around me.</p></div>
+      <div className="story-stand"><h2>Where I stand</h2><p>For 2+ years, I've loved collaborating with different teams and people to turn ideas into websites and products that real people use. I enjoy the space where design and development meet: making interfaces feel clear while building the software that makes them work.</p><p>As an 8x hackathon winner, I want to keep creating useful things with people who care about solving real problems. Whether I'm shaping a frontend, building a full-stack product, or exploring an AI feature, I bring curiosity, care, and a willingness to learn from everyone around me.</p></div>
     </section>
     <section className="story-adventure panel"><h2>Ready for the<br />next adventures</h2></section>
     <Footer /></main></div>
@@ -237,5 +237,7 @@ function Project({ project }) {
   return <div className="site project-page"><Header project /><main className="site-shell"><section className="project-intro panel"><h1>{project.title}</h1><p>{project.summary}</p><div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></section><section className="project-gallery panel"><img src={project.image} alt={`${project.title} project artwork`} /><div className="gallery-placeholder">Add your project story and images in <code>src/projects.js</code>.</div></section><Footer /></main></div>
 }
 
-const project = projects.find(item => item.slug === path)
-createRoot(document.getElementById('root')).render(path === 'about' ? <Story /> : project ? <Project project={project} /> : <Home />)
+export function App({ path = '' }) {
+  const project = projects.find(item => item.slug === path)
+  return path === 'about' ? <Story /> : project ? <Project project={project} /> : <Home />
+}
